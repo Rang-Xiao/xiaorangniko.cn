@@ -14,9 +14,9 @@ export const profile = {
   thesis: 'Welcome. I am a game developer building the games I love and enjoying the technology behind them.',
   thesisZh: '欢迎来到我的主页。我是一名游戏开发者，在做自己热爱的游戏，也喜欢钻研技术。',
   about:
-    'CS undergraduate at SJTU (IEEE Pilot Class). I work with Unity and C#/C++ on games, developing core gameplay and designer-facing tools, and have led multi-person game development teams as lead programmer. I am currently interning with the Where Winds Meet client tools team at NetEase Games while running VeilCast Games, a student game studio.',
+    'CS undergraduate at SJTU (IEEE Pilot Class). I work with Unity and C#/C++ on games, developing core gameplay and designer-facing tools, and have led multi-person game development teams as lead programmer. I am currently interning with the Where Winds Meet client tools team at NetEase Games while running VeilCast Studio, a student game studio.',
   aboutZh:
-    '上海交通大学计算机科学与技术（IEEE 试点班）本科在读。善于用 Unity 与 C#/C++ 做游戏，负责核心玩法与策划侧工具的开发，曾作为主程序带过多人的游戏开发团队。目前在网易互娱《燕云十六声》客户端工具组实习，同时经营着学生游戏工作室 VeilCast Games。',
+    '上海交通大学计算机科学与技术（IEEE 试点班）本科在读。善于用 Unity 与 C#/C++ 做游戏，负责核心玩法与策划侧工具的开发，曾作为主程序带过多人的游戏开发团队。目前在网易互娱《燕云十六声》客户端工具组实习，同时经营着学生游戏工作室 VeilCast Studio。',
   interests: ['Unity', 'C++', 'C#'],
   interestsZh: ['Unity', 'C++', 'C#'],
   emails: ['grinner0215@gmail.com', 'grinner1729@sjtu.edu.cn'],
@@ -33,16 +33,16 @@ export const heroMetrics = [
 ];
 
 export const studio = {
-  name: 'VeilCast Games',
+  name: 'VeilCast Studio',
   url: 'https://veilcast.games/',
   email: 'grinner0215@gmail.com',
   qqGroup: '1106716645',
   tagline: 'Puzzle games built around ingenious mechanics.',
   taglineZh: '专注于机制精巧的解谜游戏',
-  intro: 'Founded in 2025 by students from Shanghai Jiao Tong University, VeilCast Games creates puzzle games where a distinctive mechanic opens up new ways to play.',
-  introZh: 'VeilCast Games 成立于 2025 年，是一支来自上海交通大学的独立游戏团队。我们专注于机制精巧的解谜游戏，从独特的玩法出发，探索游戏的更多可能。',
-  personalIntro: 'Alongside my own development work, I run VeilCast Games with fellow game makers. My work connects gameplay design and programming with the ongoing work of running a studio and sharing our games with players.',
-  personalIntroZh: '除了写代码、做玩法，我也和一群热爱游戏的伙伴一起经营 VeilCast Games。从游戏设计与程序实现，到工作室运营、作品展示与玩家交流，让一个个想法逐渐成为能够被大家玩到的游戏。',
+  intro: 'Founded in 2025 by students from Shanghai Jiao Tong University, VeilCast Studio creates puzzle games where a distinctive mechanic opens up new ways to play.',
+  introZh: 'VeilCast Studio 成立于 2025 年，是一支来自上海交通大学的独立游戏团队。我们专注于机制精巧的解谜游戏，从独特的玩法出发，探索游戏的更多可能。',
+  personalIntro: 'Alongside my own development work, I run VeilCast Studio with fellow game makers. My work connects gameplay design and programming with the ongoing work of running a studio and sharing our games with players.',
+  personalIntroZh: '除了写代码、做玩法，我也和一群热爱游戏的伙伴一起经营 VeilCast Studio。从游戏设计与程序实现，到工作室运营、作品展示与玩家交流，让一个个想法逐渐成为能够被大家玩到的游戏。',
   focus: [
     {
       title: 'Game creation', titleZh: '游戏创作',
@@ -146,8 +146,10 @@ export const games = [
     id: 'unobserved',
     name: 'Unobserved',
     nameZh: '观测盲区',
-    role: 'Game development · In development',
-    roleZh: '游戏开发 · 开发中',
+    role: 'Project Lead / Programmer',
+    roleZh: '主创 / 程序',
+    status: 'In development',
+    statusZh: '开发中',
     desc: 'A mechanics-driven, surreal first-person 3D puzzle game. Players change whether objects exist through observation and occlusion, solving puzzles through shifting spatial relationships.',
     descZh: '一款机制驱动的 3D 第一人称超现实解谜游戏。玩家通过观测与遮挡改变物体的存在状态，在不断变化的空间关系中解决谜题。',
     video: studioGames.find((game) => game.id === 'unobserved').video,

@@ -74,7 +74,7 @@ function InternalLink({ href, children, className, ...rest }) {
 
 const DOC_TITLES = {
   home: 'Rang Xiao',
-  studio: 'VeilCast Games · Studio | Rang Xiao',
+  studio: 'VeilCast Studio | Rang Xiao',
   papers: 'Papers | Rang Xiao',
   projects: 'Projects | Rang Xiao',
   games: 'Games | Rang Xiao',
@@ -188,7 +188,9 @@ function Masthead({ lang, page, toggleLang, toggleTheme, theme }) {
     ['home', '/', 'Home', '主页'],
     ['studio', '/studio.html', 'Studio', '工作室'],
     ['games', '/games.html', 'Games', '游戏'],
-    ['projects', '/projects.html', 'Projects', '项目']
+    ['projects', '/projects.html', 'Projects', '项目'],
+    ['awards', '/awards.html', 'Awards', '荣誉'],
+    ['papers', '/papers.html', 'Papers', '论文']
   ];
 
   return (
@@ -306,7 +308,7 @@ function StudioPreview({ lang }) {
         </div>
       </header>
       <div className="studio-preview">
-        <InternalLink href="/studio.html" className="studio-preview__visual" aria-label={lang === 'zh' ? '了解 VeilCast Games 工作室' : 'Explore VeilCast Games'}>
+        <InternalLink href="/studio.html" className="studio-preview__visual" aria-label={lang === 'zh' ? '了解 VeilCast Studio 工作室' : 'Explore VeilCast Studio'}>
           <StudioBrand variant="banner" />
           <span>EST. 2025 · SHANGHAI</span>
         </InternalLink>
@@ -343,7 +345,7 @@ function StudioPage({ lang }) {
       <section className="section" aria-labelledby="studio-work-title">
         <div className="studio-about">
           <div>
-            <p className="eyebrow"><T en="My work at VeilCast" zh="我与 VeilCast" lang={lang} /></p>
+            <p className="eyebrow"><T en="My work at VeilCast Studio" zh="我与 VeilCast Studio" lang={lang} /></p>
             <h2 className="section__title" id="studio-work-title"><T en="From making a game to running a studio" zh="从游戏开发，到工作室运营" lang={lang} /></h2>
             <p className="studio-copy"><T en={studio.personalIntro} zh={studio.personalIntroZh} lang={lang} /></p>
           </div>
@@ -366,7 +368,7 @@ function StudioPage({ lang }) {
       <section className="section" aria-labelledby="studio-games-title">
         <header className="section__head section__head--stack">
           <div>
-            <p className="eyebrow"><T en="Made at VeilCast" zh="工作室作品" lang={lang} /></p>
+            <p className="eyebrow"><T en="Made at VeilCast Studio" zh="工作室作品" lang={lang} /></p>
             <h2 className="section__title" id="studio-games-title"><T en="Exploring the possibilities of play" zh="从一个机制，探索更多可能" lang={lang} /></h2>
           </div>
         </header>
@@ -697,6 +699,7 @@ function GameCard({ game, lang }) {
         <VideoEmbed src={game.video} title={lang === 'zh' ? game.nameZh : game.name} poster={game.videoPoster} />
       </div>
       <div>
+        {game.status && <span className="badge"><T en={game.status} zh={game.statusZh} lang={lang} /></span>}
         <h3><T en={game.name} zh={game.nameZh} lang={lang} /></h3>
         <strong><T en={game.role} zh={game.roleZh} lang={lang} /></strong>
         <p className="game-card__summary"><T en={game.desc} zh={game.descZh} lang={lang} /></p>
