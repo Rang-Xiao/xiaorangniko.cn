@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VeilCast Games · Studio | Rang Xiao</title>
+    <meta name="description" content="Rang Xiao's work at VeilCast Games: independent puzzle games, studio operations and a growing player community." />
+    <meta property="og:title" content="VeilCast Games · Studio | Rang Xiao" />
+    <meta property="og:description" content="Game development and studio operations at VeilCast Games, an independent team from Shanghai Jiao Tong University." />
+    <meta property="og:image" content="/img/studio/banner-light.png" />
+    <link rel="shortcut icon" href="/img/favicon.png" />
+    <script>
+      (function () {
+        var el = document.documentElement;
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+        var isZh = langs.some(function (l) { return l && l.toLowerCase().indexOf('zh') === 0; });
+        el.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        el.lang = localStorage.getItem('lang') || (isZh ? 'zh' : 'en');
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

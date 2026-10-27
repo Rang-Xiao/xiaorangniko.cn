@@ -39,7 +39,10 @@ export default defineConfig({
   base: '/',
   build: {
     rollupOptions: {
-      input: resolve(root, 'index.html')
+      input: {
+        main: resolve(root, 'index.html'),
+        studio: resolve(root, 'studio.html')
+      }
     }
   }
 });

@@ -10,12 +10,13 @@ import {
   projects,
   publications,
   researchDirections,
+  studio,
   workExperience
 } from './content.js';
 
 const NavigationContext = createContext(null);
 
-const SPA_HREFS = new Set(['/', '/index.html', '/papers.html', '/projects.html', '/games.html', '/awards.html']);
+const SPA_HREFS = new Set(['/', '/index.html', '/studio.html', '/papers.html', '/projects.html', '/games.html', '/awards.html']);
 
 function normalizePathname() {
   let p = window.location.pathname.replace(/\/+$/, '');
@@ -25,6 +26,7 @@ function normalizePathname() {
 
 function pageFromPath() {
   const path = normalizePathname();
+  if (path.endsWith('/studio.html') || path === '/studio') return 'studio';
   if (path.endsWith('/papers.html') || path === '/papers') return 'papers';
   if (path.endsWith('/projects.html') || path === '/projects') return 'projects';
   if (path.endsWith('/games.html') || path === '/games') return 'games';
@@ -72,6 +74,7 @@ function InternalLink({ href, children, className, ...rest }) {
 
 const DOC_TITLES = {
   home: 'Rang Xiao',
+  studio: 'VeilCast Games · Studio | Rang Xiao',
   papers: 'Papers | Rang Xiao',
   projects: 'Projects | Rang Xiao',
   games: 'Games | Rang Xiao',
@@ -132,7 +135,7 @@ function VideoEmbed({ src, title, poster }) {
       <video src={src} title={title} poster={poster} controls preload="metadata" playsInline />
     );
   }
-  return <iframe src={src} title={title} loading="lazy" allowFullScreen />;
+  return <iframe src={src} title={title} loading="lazy" allow="fullscreen; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />;
 }
 
 function Shell() {
@@ -172,7 +175,7 @@ function Shell() {
         <Masthead lang={lang} page={page} toggleLang={toggleLang} toggleTheme={toggleTheme} theme={theme} />
         <main className="main">
           <div key={page} className="page-transition">
-            {isHome ? <Home lang={lang} /> : <ArchivePage lang={lang} page={page} />}
+            {isHome ? <Home lang={lang} /> : page === 'studio' ? <StudioPage lang={lang} /> : <ArchivePage lang={lang} page={page} />}
           </div>
         </main>
       </div>
@@ -183,10 +186,9 @@ function Shell() {
 function Masthead({ lang, page, toggleLang, toggleTheme, theme }) {
   const nav = [
     ['home', '/', 'Home', '主页'],
+    ['studio', '/studio.html', 'Studio', '工作室'],
     ['games', '/games.html', 'Games', '游戏'],
-    ['projects', '/projects.html', 'Projects', '项目'],
-    ['awards', '/awards.html', 'Awards', '荣誉'],
-    ['papers', '/papers.html', 'Papers', '论文']
+    ['projects', '/projects.html', 'Projects', '项目']
   ];
 
   return (
@@ -198,9 +200,9 @@ function Masthead({ lang, page, toggleLang, toggleTheme, theme }) {
           <small><T en="A game developer who loves digging into technology" zh="一个热爱钻研技术的游戏开发者" lang={lang} /></small>
         </span>
       </InternalLink>
-      <nav className="masthead__nav" aria-label="Main navigation">
+      <nav className="masthead__nav" aria-label={lang === 'zh' ? '主导航' : 'Main navigation'}>
         {nav.map(([id, href, en, zh]) => (
-          <InternalLink key={id} className={page === id ? 'is-active' : ''} href={href}>
+          <InternalLink key={id} className={page === id ? 'is-active' : ''} href={href} aria-current={page === id ? 'page' : undefined}>
             <T en={en} zh={zh} lang={lang} />
           </InternalLink>
         ))}
@@ -222,6 +224,7 @@ function Home({ lang }) {
     <>
       <Hero lang={lang} />
       <ResearchAndCareer lang={lang} />
+      <StudioPreview lang={lang} />
       <GamePreview lang={lang} />
       <ProjectPreview lang={lang} />
       <Honors lang={lang} />
@@ -279,6 +282,169 @@ function Metric({ value, valueZh, label, labelZh, lang }) {
       <strong>{lang === 'zh' ? valueZh || value : value}</strong>
       <span><T en={label} zh={labelZh} lang={lang} /></span>
     </div>
+  );
+}
+
+function StudioBrand({ variant = 'logo', className = '' }) {
+  const width = variant === 'banner' ? 8956 : 3828;
+  return (
+    <span className={`studio-brand ${className}`} aria-hidden="true">
+      <img className="studio-brand__light" src={`/img/studio/${variant}-light.png`} alt="" width={width} height="2288" />
+      <img className="studio-brand__dark" src={`/img/studio/${variant}-dark.png`} alt="" width={width} height="2288" />
+    </span>
+  );
+}
+
+function StudioPreview({ lang }) {
+  return (
+    <section className="section" aria-labelledby="studio-preview-title">
+      <header className="section__head">
+        <span className="section__id">02</span>
+        <div>
+          <p className="eyebrow" style={{ margin: '0 0 0.5rem' }}><T en="Studio" zh="工作室" lang={lang} /></p>
+          <h2 className="section__title" id="studio-preview-title"><T en="Making games together" zh="和伙伴一起做游戏" lang={lang} /></h2>
+        </div>
+      </header>
+      <div className="studio-preview">
+        <InternalLink href="/studio.html" className="studio-preview__visual" aria-label={lang === 'zh' ? '了解 VeilCast Games 工作室' : 'Explore VeilCast Games'}>
+          <StudioBrand variant="banner" />
+          <span>EST. 2025 · SHANGHAI</span>
+        </InternalLink>
+        <div className="studio-preview__body">
+          <h3>{studio.name}</h3>
+          <p><T en={studio.personalIntro} zh={studio.personalIntroZh} lang={lang} /></p>
+          <InternalLink className="text-link" href="/studio.html"><T en="Explore the studio →" zh="了解工作室 →" lang={lang} /></InternalLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function StudioPage({ lang }) {
+  return (
+    <>
+      <section className="section studio-hero" aria-labelledby="studio-title">
+        <div className="studio-hero__topline">
+          <p className="eyebrow"><T en="Studio / Independent game development" zh="工作室 / 独立游戏创作与运营" lang={lang} /></p>
+          <span>EST. 2025 · SHANGHAI</span>
+        </div>
+        <h1 id="studio-title" className="studio-hero__brand">
+          <span className="sr-only">{studio.name}</span>
+          <StudioBrand variant="banner" />
+        </h1>
+        <p className="studio-hero__tagline"><T en={studio.tagline} zh={studio.taglineZh} lang={lang} /></p>
+        <p className="studio-hero__intro"><T en={studio.intro} zh={studio.introZh} lang={lang} /></p>
+        <div className="studio-actions">
+          <a className="btn btn--primary" href={studio.url} target="_blank" rel="noreferrer"><T en="Visit the studio ↗" zh="访问工作室官网 ↗" lang={lang} /></a>
+          <a className="btn btn--quiet" href="#studio-contact"><T en="Get in touch" zh="联系与合作" lang={lang} /></a>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="studio-work-title">
+        <div className="studio-about">
+          <div>
+            <p className="eyebrow"><T en="My work at VeilCast" zh="我与 VeilCast" lang={lang} /></p>
+            <h2 className="section__title" id="studio-work-title"><T en="From making a game to running a studio" zh="从游戏开发，到工作室运营" lang={lang} /></h2>
+            <p className="studio-copy"><T en={studio.personalIntro} zh={studio.personalIntroZh} lang={lang} /></p>
+          </div>
+          <div className="studio-about__identity">
+            <StudioBrand />
+            <span><T en="Project lead · Development & operations" zh="主创 · 游戏开发与工作室运营" lang={lang} /></span>
+          </div>
+        </div>
+        <div className="studio-work">
+          {studio.focus.map((item, i) => (
+            <article key={item.title}>
+              <span className="section__id">0{i + 1}</span>
+              <h3><T en={item.title} zh={item.titleZh} lang={lang} /></h3>
+              <p><T en={item.body} zh={item.bodyZh} lang={lang} /></p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="studio-games-title">
+        <header className="section__head section__head--stack">
+          <div>
+            <p className="eyebrow"><T en="Made at VeilCast" zh="工作室作品" lang={lang} /></p>
+            <h2 className="section__title" id="studio-games-title"><T en="Exploring the possibilities of play" zh="从一个机制，探索更多可能" lang={lang} /></h2>
+          </div>
+        </header>
+        <div className="studio-games">
+          {studio.games.map((game) => <StudioGameCard key={game.id} game={game} lang={lang} />)}
+        </div>
+      </section>
+
+      <section className="section studio-contact" id="studio-contact" aria-labelledby="studio-contact-title">
+        <div>
+          <p className="eyebrow"><T en="Connect & collaborate" zh="交流与合作" lang={lang} /></p>
+          <h2 className="section__title" id="studio-contact-title"><T en="Let’s make something worth playing" zh="一起做点有意思的游戏" lang={lang} /></h2>
+          <p className="studio-copy"><T en="Interested in our games, development or collaborating? Get in touch, or visit the studio website for updates and open roles." zh="如果你对我们的游戏、开发过程或团队合作感兴趣，欢迎来聊聊。工作室官网会持续分享作品动态与招募信息。" lang={lang} /></p>
+          <a className="studio-contact__email" href={`mailto:${studio.email}`}>{studio.email}</a>
+          <div className="studio-actions">
+            <a className="text-link" href={`${studio.url}#join`} target="_blank" rel="noreferrer"><T en="Join the team ↗" zh="查看招募方向 ↗" lang={lang} /></a>
+            <a className="text-link" href={`${studio.url}#social-channels`} target="_blank" rel="noreferrer"><T en="Follow the studio ↗" zh="关注工作室动态 ↗" lang={lang} /></a>
+          </div>
+        </div>
+        <aside className="studio-community" id="studio-community">
+          <p className="eyebrow"><T en="Player community" zh="玩家社区" lang={lang} /></p>
+          <h3><T en="Unobserved · QQ group" zh="《观测盲区》玩家 QQ 群" lang={lang} /></h3>
+          <strong>{studio.qqGroup}</strong>
+          <p><T en="Search this number in QQ to join the conversation and follow upcoming playtests." zh="在 QQ 中搜索群号，交流游戏体验，关注后续试玩安排。" lang={lang} /></p>
+        </aside>
+      </section>
+      <Footer lang={lang} />
+    </>
+  );
+}
+
+function StudioGameCard({ game, lang }) {
+  return (
+    <article className={`studio-game${game.id === 'unobserved' ? ' studio-game--current' : ''}`} id={`studio-${game.id}`}>
+      <div className="studio-game__media">
+        <div className="video-frame">
+          <VideoEmbed src={game.video} title={lang === 'zh' ? `《${game.nameZh}》游戏视频` : `${game.name} game video`} />
+        </div>
+        {game.trailerLink && (
+          <a className="text-link" href={game.trailerLink.href} target="_blank" rel="noreferrer">
+            <T {...game.trailerLink} lang={lang} />
+          </a>
+        )}
+      </div>
+      <div className="studio-game__body">
+        <span className="badge"><T {...game.status} lang={lang} /></span>
+        <h3><T en={game.name} zh={game.nameZh} lang={lang} /></h3>
+        <span className="studio-game__english">{lang === 'zh' ? game.name : game.nameZh}</span>
+        {game.descriptions.map((paragraph) => <p key={paragraph.en}><T {...paragraph} lang={lang} /></p>)}
+        <TagRow tags={game.tags} lang={lang} />
+        {game.awards.length > 0 && (
+          <ul className="studio-game__awards">
+            {game.awards.map((award) => (
+              <li key={award.href}><a href={award.href} target="_blank" rel="noreferrer"><T {...award} lang={lang} /></a></li>
+            ))}
+          </ul>
+        )}
+        {game.actions.length > 0 && (
+          <div className="studio-actions">
+            {game.actions.map((action) => (
+              <a key={action.href} className="btn btn--quiet" href={action.href} {...(action.href.startsWith('https:') ? { target: '_blank', rel: 'noreferrer' } : {})}>
+                <T {...action} lang={lang} />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+      {game.details.length > 0 && (
+        <div className="studio-game__details">
+          {game.details.map((detail) => (
+            <div key={detail.title.en}>
+              <h4><T {...detail.title} lang={lang} /></h4>
+              {detail.paragraphs.map((paragraph) => <p key={paragraph.en}><T {...paragraph} lang={lang} /></p>)}
+            </div>
+          ))}
+        </div>
+      )}
+    </article>
   );
 }
 
@@ -356,7 +522,7 @@ function ProjectPreview({ lang }) {
   return (
     <section className="section">
       <header className="section__head">
-        <span className="section__id">03</span>
+        <span className="section__id">04</span>
         <div>
           <p className="eyebrow" style={{ margin: '0 0 0.5rem' }}><T en="Projects" zh="项目" lang={lang} /></p>
           <h2 className="section__title"><T en="Learning projects" zh="学习项目" lang={lang} /></h2>
@@ -381,7 +547,7 @@ function GamePreview({ lang }) {
   return (
     <section className="section">
       <header className="section__head">
-        <span className="section__id">02</span>
+        <span className="section__id">03</span>
         <div>
           <p className="eyebrow" style={{ margin: '0 0 0.5rem' }}><T en="Games" zh="游戏" lang={lang} /></p>
           <h2 className="section__title"><T en="Game work" zh="游戏作品" lang={lang} /></h2>
@@ -391,7 +557,7 @@ function GamePreview({ lang }) {
         </p>
       </header>
       <div className="game-grid game-grid--home">
-        {games.slice(0, 5).map((game) => <GameCard key={game.name} game={game} lang={lang} />)}
+        {games.map((game) => <GameCard key={game.name} game={game} lang={lang} />)}
       </div>
       <InternalLink className="text-link" href="/games.html"><T en="All games" zh="全部游戏" lang={lang} /></InternalLink>
     </section>
@@ -526,7 +692,7 @@ function ProjectCard({ project, lang }) {
 
 function GameCard({ game, lang }) {
   return (
-    <article className="game-card">
+    <article className="game-card" id={game.id}>
       <div className="video-frame">
         <VideoEmbed src={game.video} title={lang === 'zh' ? game.nameZh : game.name} poster={game.videoPoster} />
       </div>
@@ -643,6 +809,8 @@ function Footer({ lang }) {
         <p><T en="A game developer who loves digging into technology" zh="一个热爱钻研技术的游戏开发者" lang={lang} /></p>
       </div>
       <div className="footer-links">
+        <InternalLink href="/awards.html"><T en="Awards" zh="荣誉" lang={lang} /></InternalLink>
+        <InternalLink href="/papers.html"><T en="Papers" zh="论文" lang={lang} /></InternalLink>
         {profile.links.map((link) => (
           <a key={link.label} href={link.url} target="_blank" rel="noreferrer">
             <T en={link.label} zh={link.labelZh || link.label} lang={lang} />

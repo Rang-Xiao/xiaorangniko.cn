@@ -1,3 +1,5 @@
+import { studioGames } from './studio-games.js';
+
 export const DEMO_VIDEO =
   '//player.bilibili.com/player.html?isOutside=true&aid=115342235932775&bvid=BV1xZxzzTE85&cid=32934002860&p=1';
 
@@ -12,9 +14,9 @@ export const profile = {
   thesis: 'Welcome. I am a game developer building the games I love and enjoying the technology behind them.',
   thesisZh: '欢迎来到我的主页。我是一名游戏开发者，在做自己热爱的游戏，也喜欢钻研技术。',
   about:
-    'CS undergraduate at SJTU (IEEE Pilot Class). I work with Unity and C#/C++ on games, developing core gameplay and designer-facing tools, and have led multi-person game development teams as lead programmer. I am currently interning with the Where Winds Meet client tools team at NetEase Games while running a student game studio.',
+    'CS undergraduate at SJTU (IEEE Pilot Class). I work with Unity and C#/C++ on games, developing core gameplay and designer-facing tools, and have led multi-person game development teams as lead programmer. I am currently interning with the Where Winds Meet client tools team at NetEase Games while running VeilCast Games, a student game studio.',
   aboutZh:
-    '上海交通大学计算机科学与技术（IEEE 试点班）本科在读。善于用 Unity 与 C#/C++ 做游戏，负责核心玩法与策划侧工具的开发，曾作为主程序带过多人的游戏开发团队。目前在网易互娱《燕云十六声》客户端工具组实习，同时经营着一个学生游戏工作室。',
+    '上海交通大学计算机科学与技术（IEEE 试点班）本科在读。善于用 Unity 与 C#/C++ 做游戏，负责核心玩法与策划侧工具的开发，曾作为主程序带过多人的游戏开发团队。目前在网易互娱《燕云十六声》客户端工具组实习，同时经营着学生游戏工作室 VeilCast Games。',
   interests: ['Unity', 'C++', 'C#'],
   interestsZh: ['Unity', 'C++', 'C#'],
   emails: ['grinner0215@gmail.com', 'grinner1729@sjtu.edu.cn'],
@@ -29,6 +31,37 @@ export const heroMetrics = [
   { value: '10+', valueZh: '10+', label: 'games developed', labelZh: '开发游戏数量' },
   { value: '200k+', valueZh: '20w+', label: 'total prize money won (CNY)', labelZh: '累计获得奖金' }
 ];
+
+export const studio = {
+  name: 'VeilCast Games',
+  url: 'https://veilcast.games/',
+  email: 'grinner0215@gmail.com',
+  qqGroup: '1106716645',
+  tagline: 'Puzzle games built around ingenious mechanics.',
+  taglineZh: '专注于机制精巧的解谜游戏',
+  intro: 'Founded in 2025 by students from Shanghai Jiao Tong University, VeilCast Games creates puzzle games where a distinctive mechanic opens up new ways to play.',
+  introZh: 'VeilCast Games 成立于 2025 年，是一支来自上海交通大学的独立游戏团队。我们专注于机制精巧的解谜游戏，从独特的玩法出发，探索游戏的更多可能。',
+  personalIntro: 'Alongside my own development work, I run VeilCast Games with fellow game makers. My work connects gameplay design and programming with the ongoing work of running a studio and sharing our games with players.',
+  personalIntroZh: '除了写代码、做玩法，我也和一群热爱游戏的伙伴一起经营 VeilCast Games。从游戏设计与程序实现，到工作室运营、作品展示与玩家交流，让一个个想法逐渐成为能够被大家玩到的游戏。',
+  focus: [
+    {
+      title: 'Game creation', titleZh: '游戏创作',
+      body: 'Explore core mechanics, build prototypes and turn them into playable levels and systems.',
+      bodyZh: '探索核心机制，制作玩法原型，把想法落实为可游玩的关卡与系统。'
+    },
+    {
+      title: 'Studio operations', titleZh: '工作室运营',
+      body: 'Bring our work together through the studio website, project showcases and development updates.',
+      bodyZh: '围绕工作室网站、作品展示与开发动态，让团队的创作被更多人看见。'
+    },
+    {
+      title: 'Player community', titleZh: '玩家交流',
+      body: 'Share the making of our games and keep a conversation going around feedback and playtesting.',
+      bodyZh: '分享游戏的开发过程，围绕体验反馈与试玩和玩家保持交流。'
+    }
+  ],
+  games: studioGames
+};
 
 export const researchDirections = [
   {
@@ -110,6 +143,23 @@ export const projects = [
 
 export const games = [
   {
+    id: 'unobserved',
+    name: 'Unobserved',
+    nameZh: '观测盲区',
+    role: 'Game development · In development',
+    roleZh: '游戏开发 · 开发中',
+    desc: 'A mechanics-driven, surreal first-person 3D puzzle game. Players change whether objects exist through observation and occlusion, solving puzzles through shifting spatial relationships.',
+    descZh: '一款机制驱动的 3D 第一人称超现实解谜游戏。玩家通过观测与遮挡改变物体的存在状态，在不断变化的空间关系中解决谜题。',
+    video: studioGames.find((game) => game.id === 'unobserved').video,
+    tags: [
+      { en: 'Unity', zh: 'Unity' },
+      { en: 'First-person', zh: '第一人称' },
+      { en: 'Puzzle', zh: '解谜' },
+      { en: '3D', zh: '3D' }
+    ]
+  },
+  {
+    id: 'cast-syndrome',
     name: 'Cast Syndrome',
     nameZh: '卡斯特症候群',
     role: 'Designer / Programmer',
@@ -142,6 +192,7 @@ export const games = [
   },
   {
     name: 'Unveiled Domain',
+    id: 'unveiled-domain',
     nameZh: '不可知域',
     role: 'Designer / Programmer',
     roleZh: '策划 / 程序',
