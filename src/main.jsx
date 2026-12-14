@@ -291,8 +291,8 @@ function StudioBrand({ variant = 'logo', className = '' }) {
   const width = variant === 'banner' ? 8956 : 3828;
   return (
     <span className={`studio-brand ${className}`} aria-hidden="true">
-      <img className="studio-brand__light" src={`/img/studio/${variant}-light.png`} alt="" width={width} height="2288" />
-      <img className="studio-brand__dark" src={`/img/studio/${variant}-dark.png`} alt="" width={width} height="2288" />
+      <img className="studio-brand__light" src={`/img/studio/${variant}-light.svg`} alt="" width={width} height="2288" />
+      <img className="studio-brand__dark" src={`/img/studio/${variant}-dark.svg`} alt="" width={width} height="2288" />
     </span>
   );
 }
